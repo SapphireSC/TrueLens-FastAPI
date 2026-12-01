@@ -26,7 +26,7 @@
         <a href="{{ url_for('scan') }}" class="btn wh-btn-choose-file" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 6px 16px rgba(139, 92, 246, 0.28);">
           Pilih Berkas Gambar
         </a>
-        <p class="wh-drop-meta">JPG, JPEG, atau PNG (maksimal 10 MB, pemeriksaan instan)</p>
+        <p class="wh-drop-meta">JPG, JPEG, PNG, atau WebP (maksimal 10 MB, pemeriksaan instan)</p>
       </div>
     </div>
   </div>
@@ -45,7 +45,7 @@
           <h3 class="m-0 fs-5 fw-bold">Unggah Gambar</h3>
         </div>
         <p class="text-muted mb-0">
-          Seret dan lepas atau pilih foto berformat JPG, JPEG, maupun PNG hingga ukuran 10 MB. Sistem otomatis memvalidasi berkas Anda agar siap dianalisis.
+          Seret dan lepas atau pilih foto berformat JPG, JPEG, PNG, maupun WebP hingga ukuran 10 MB. Sistem otomatis memvalidasi berkas Anda agar siap dianalisis.
         </p>
       </div>
     </div>
@@ -170,6 +170,195 @@
           Antarmuka TrueLens AI dirancang ringan dan langsung menyatu dengan alur kerja Anda di perangkat apa pun. Anda dapat memindai gambar kapan saja, mencatat temuan penting, dan menelusuri kembali daftar riwayat verifikasi dengan sangat mudah.
         </p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="wh-section reveal-on-scroll" id="ringkasan-teknologi" aria-labelledby="showcase-heading">
+  <div class="text-center mb-4">
+    <div class="wh-gradient-brand-heading" style="background: linear-gradient(90deg, #8b5cf6 0%, #a855f7 50%, #c084fc 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+      Arsitektur &amp; Riset
+    </div>
+    <h2 id="showcase-heading" class="wh-reliable-subtitle">
+      Tujuan, Dataset, &amp; Kecerdasan Buatan TrueLens AI
+    </h2>
+    <p class="wh-reliable-desc mx-auto">
+      Dibangun untuk bidang <strong>Hiburan &amp; Media Digital</strong> dengan integrasi PyTorch, FastAPI, dan PostgreSQL.
+    </p>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-6 col-lg-3">
+      <div class="tl-stat-card h-100">
+        <div class="tl-stat-val">EfficientNet-B0</div>
+        <div class="tl-stat-sub">Backbone CNN PyTorch</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="tl-stat-card h-100">
+        <div class="tl-stat-val">96,40%</div>
+        <div class="tl-stat-sub">Akurasi Uji (DEV2000)</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="tl-stat-card h-100">
+        <div class="tl-stat-val">5 Generator</div>
+        <div class="tl-stat-sub">SD21, SDXL, SD3, DALL-E 3, MJ v6</div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="tl-stat-card h-100">
+        <div class="tl-stat-val">Ambang 0,65</div>
+        <div class="tl-stat-sub">Input 224&times;224 px (JPG/PNG/WebP)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mb-4">
+    <ul class="nav nav-pills tl-pill-tabs" id="infoTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-tujuan-btn" data-bs-toggle="pill" data-bs-target="#tab-tujuan" type="button" role="tab" aria-controls="tab-tujuan" aria-selected="true">
+          Tujuan Website
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-dataset-btn" data-bs-toggle="pill" data-bs-target="#tab-dataset" type="button" role="tab" aria-controls="tab-dataset" aria-selected="false">
+          Dataset Pelatihan
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-model-btn" data-bs-toggle="pill" data-bs-target="#tab-model" type="button" role="tab" aria-controls="tab-model" aria-selected="false">
+          Detail Teknis Model AI
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tab-content" id="infoTabsContent">
+    <div class="tab-pane fade show active" id="tab-tujuan" role="tabpanel" aria-labelledby="tab-tujuan-btn" tabindex="0">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="tl-info-card h-100">
+            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">
+              {{ icon('viewfinder', 20) }}
+            </span>
+            <h3 class="fs-5 fw-bold mb-2">Verifikasi Visual Cepat</h3>
+            <p class="text-muted mb-0">
+              Menyediakan layanan web instan untuk membedakan foto kamera asli dari gambar buatan generator AI secara objektif dan terukur.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="tl-info-card h-100">
+            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">
+              {{ icon('badge-check', 20) }}
+            </span>
+            <h3 class="fs-5 fw-bold mb-2">Cegah Disinformasi</h3>
+            <p class="text-muted mb-0">
+              Membantu kreator, jurnalis, dan masyarakat umum memastikan keaslian aset gambar sebelum disebarkan di media digital.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="tl-info-card h-100">
+            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">
+              {{ icon('file', 20) }}
+            </span>
+            <h3 class="fs-5 fw-bold mb-2">Arsip Terintegrasi</h3>
+            <p class="text-muted mb-0">
+              Menghubungkan mesin AI PyTorch dengan backend FastAPI dan database PostgreSQL agar riwayat pemeriksaan dapat disimpan, difilter, dan dikelola.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="tab-dataset" role="tabpanel" aria-labelledby="tab-dataset-btn" tabindex="0">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="tl-info-card h-100">
+            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">1</span>
+            <h3 class="fs-5 fw-bold mb-2">Alessandra AI vs. Human-Generated</h3>
+            <p class="text-muted mb-3">
+              Dataset resolusi nyata berisi potret manusia, pemandangan, dan objek umum melawan gambar sintetis AI. Pada subset uji bersih <strong>DEV2000</strong> (2.000 citra seimbang), model mencatat akurasi <strong>96,40%</strong> dengan tingkat salah lolos AI hanya <strong>1,80%</strong>.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <span class="tl-pill-tag">2 Kelas: REAL &amp; FAKE</span>
+              <span class="tl-pill-tag">946 Real Benar · 982 AI Benar</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tl-info-card h-100">
+            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">2</span>
+            <h3 class="fs-5 fw-bold mb-2">Defactify Multi-Generator &amp; Degradasi</h3>
+            <p class="text-muted mb-3">
+              Melatih ketahanan model terhadap <strong>5 generator modern</strong> (SD21, SDXL, SD3, DALL-E 3, Midjourney v6) beserta augmentasi kompresi <strong>JPEG-50</strong> dan resolusi rendah <strong>short128</strong> (2.700 sampel asli + 900 sampel <em>resize</em> per kelas).
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <span class="tl-pill-tag">Macro-F1 83,06% (DEV900)</span>
+              <span class="tl-pill-tag">ROC-AUC 0,9141</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="tab-model" role="tabpanel" aria-labelledby="tab-model-btn" tabindex="0">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="tl-info-card h-100">
+            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">1</span>
+            <h3 class="fs-5 fw-bold mb-2">Arsitektur &amp; Pelatihan (Stage2BG)</h3>
+            <p class="text-muted mb-2">
+              Menggunakan paket <strong>truelens-image-detector v1.0.0</strong> berbasis <strong>PyTorch EfficientNet-B0</strong> dengan lapisan klasifikasi tunggal (1.280 fitur ke 1 logit Sigmoid) dan bobot lokal 16,3 MB berverifikasi SHA-256 otomatis.
+            </p>
+            <p class="text-muted mb-3">
+              Dilatih lanjutan dari checkpoint <strong>AV900</strong> (225 pembaruan) memakai optimizer <strong>AdamW</strong> (weight decay 0,01), loss <strong>Binary Cross-Entropy</strong>, presisi <strong>BF16</strong>, serta <em>BatchNorm frozen</em>, dan lulus <strong>12/12 smoke test</strong>.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <span class="tl-pill-tag">360 Tensor</span>
+              <span class="tl-pill-tag">CPU FP32</span>
+              <span class="tl-pill-tag">1 Instance/Server</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tl-info-card h-100">
+            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">2</span>
+            <h3 class="fs-5 fw-bold mb-2">Prapemrosesan &amp; Aturan Keputusan</h3>
+            <p class="text-muted mb-3">
+              Gambar JPEG, PNG, atau WebP (&le; 10 MB) diperiksa <em>magic bytes</em>-nya, diperbaiki rotasi EXIF-nya, diubah ke RGB, di-<em>resize</em> sisi pendek <strong>256 px (Bicubic)</strong>, dipotong tengah <strong>224&times;224 px</strong>, lalu dinormalisasi standar ImageNet-1K.
+            </p>
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="tl-tier-chip">
+                  <div class="fw-bold text-success small">Citra Asli</div>
+                  <div class="text-muted small">Skor p &lt; 0,35</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="tl-tier-chip">
+                  <div class="fw-bold text-primary small">Cenderung Asli</div>
+                  <div class="text-muted small">0,35 &le; p &lt; 0,65</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="tl-tier-chip">
+                  <div class="fw-bold text-warning small">Cenderung AI</div>
+                  <div class="text-muted small">0,65 &le; p &lt; 0,80</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="tl-tier-chip">
+                  <div class="fw-bold text-danger small">Sintetis AI</div>
+                  <div class="text-muted small">Skor p &ge; 0,80</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

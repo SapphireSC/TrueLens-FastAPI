@@ -1,13 +1,12 @@
-{% from "partials/macros.html" import icon %} {% from
-"partials/account_dialog.html" import account_dialog with context %}
+{% from "partials/macros.html" import icon %}
+{% from "partials/account_dialog.html" import account_dialog with context %}
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      {% block title %}TrueLens AI — Detektor Gambar AI Gratis & Akurat{%
-      endblock %}
+      {% block title %}TrueLens AI — Detektor Gambar AI Gratis & Akurat{% endblock %}
     </title>
     <link
       rel="icon"
@@ -27,19 +26,19 @@
     />
     <link
       rel="stylesheet"
-      href="{{ url_for('static', path='css/tokens.css') }}?v=9"
+      href="{{ url_for('static', path='css/tokens.css') }}?v=10"
     />
     <link
       rel="stylesheet"
-      href="{{ url_for('static', path='css/base.css') }}?v=9"
+      href="{{ url_for('static', path='css/base.css') }}?v=10"
     />
     <link
       rel="stylesheet"
-      href="{{ url_for('static', path='css/components.css') }}?v=9"
+      href="{{ url_for('static', path='css/components.css') }}?v=10"
     />
     <link
       rel="stylesheet"
-      href="{{ url_for('static', path='css/pages.css') }}?v=9"
+      href="{{ url_for('static', path='css/pages.css') }}?v=10"
     />
   </head>
   <body class="page-ready">
@@ -90,7 +89,6 @@
               >
                 {{ icon('user', 20) }}
               </a>
-            </nav>
               {% else %}
               <a
                 href="{{ url_for('login') }}"
@@ -100,7 +98,7 @@
                 >Masuk</a
               >
               {% endif %}
-            </div>
+            </nav>
           </div>
         </div>
       </div>
@@ -122,11 +120,12 @@
       </div>
     </footer>
 
-    {% block modals %}{% endblock %} {% if current_user is defined and
-    current_user and active_page != 'account' %} {{ account_dialog() }} {% endif
-    %}
+    {% block modals %}{% endblock %}
+    {% if current_user is defined and current_user and active_page != 'account' %}
+      {{ account_dialog() }}
+    {% endif %}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ url_for('static', path='js/app.js') }}?v=9"></script>
+    <script src="{{ url_for('static', path='js/app.js') }}?v=10"></script>
   </body>
 </html>
