@@ -13,8 +13,8 @@
 
 <div class="wh-detector-workspace reveal-on-scroll">
   <!-- Kolom Kiri: Bingkai Gambar yang Dipindai -->
-  <section class="wh-upload-card" style="border: 1px solid #ddd6fe; box-shadow: 0 20px 44px -14px rgba(139, 92, 246, 0.14);">
-    <div class="wh-dashed-box" style="cursor:default; padding:var(--space-5); border: 2px dashed #a78bfa; background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);">
+  <section class="wh-upload-card">
+    <div class="wh-dashed-box" style="cursor:default; padding:var(--space-5);">
       {% if image_path %}
         <img src="/{{ image_path }}" alt="Pratinjau gambar {{ filename }}" class="wh-result-img" />
       {% else %}
@@ -30,10 +30,10 @@
     </div>
   </section>
 
-  <section class="wh-score-report-card" aria-labelledby="verdict-heading" style="border: 1px solid #ddd6fe; box-shadow: 0 20px 44px -14px rgba(139, 92, 246, 0.14);">
+  <!-- Kolom Kanan: Kartu Skor Hasil -->
+  <section class="wh-score-report-card" aria-labelledby="verdict-heading">
     <div class="wh-report-brand">
       {{ icon('viewfinder', 20) }}
-      <!-- Kata AI diubah jadi ungu -->
       <span>TrueLens<span style="color:#8b5cf6;">AI</span></span>
     </div>
 
@@ -41,16 +41,14 @@
       <div
         class="wh-big-score-num {{ 'is-ai' if analysis.predicted_label == 'AI-Generated' else 'is-real' }}"
         data-target-score="{{ analysis.confidence_score }}"
-        {% if analysis.predicted_label != 'AI-Generated' %}style="color: #8b5cf6;"{% endif %}
       >
-        {{ analysis.confidence_display }}
+        {{ analysis.confidence_display }}%
       </div>
-      <div class="wh-big-score-denom">/100</div>
+      <div class="wh-big-score-denom">Tingkat Keyakinan</div>
     </div>
 
     <div class="my-3">
-      <span class="wh-verdict-pill {{ 'pill-ai' if analysis.predicted_label == 'AI-Generated' else 'pill-real' }}" id="verdict-heading"
-      {% if analysis.predicted_label != 'AI-Generated' %}style="background: #ede9fe; color: #8b5cf6; border: 1px solid #ddd6fe;"{% endif %}>
+      <span class="wh-verdict-pill {{ 'pill-ai' if analysis.predicted_label == 'AI-Generated' else 'pill-real' }}" id="verdict-heading">
         {{ analysis.risk_tier }}
       </span>
     </div>
@@ -62,9 +60,8 @@
       </div>
       <div class="wh-auth-track" style="background: #F5F3FF;">
         <div
-          class="wh-auth-fill {{ 'fill-ai' if analysis.predicted_label == 'AI-Generated' else 'fill-real' }}"
+          class="wh-auth-fill {{ 'fill-ai ms-auto' if analysis.predicted_label == 'AI-Generated' else 'fill-real' }}"
           data-width="{{ analysis.confidence_score }}"
-          style="{% if analysis.predicted_label == 'AI-Generated' %}margin-left: auto;{% else %}background: linear-gradient(90deg, #8b5cf6, #10B981);{% endif %}"
         ></div>
       </div>
     </div>
@@ -96,10 +93,10 @@
       </div>
 
       <div class="d-grid gap-2">
-        <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); border: none; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.28);">
+        <button type="submit" class="btn btn-primary">
           Simpan ke Riwayat
         </button>
-        <a href="{{ url_for('scan') }}" class="btn btn-secondary" style="background: #FAFAFA; border: 1px solid #ddd6fe; color: #8b5cf6;">
+        <a href="{{ url_for('scan') }}" class="btn btn-secondary">
           Pindai Gambar Lain
         </a>
       </div>
