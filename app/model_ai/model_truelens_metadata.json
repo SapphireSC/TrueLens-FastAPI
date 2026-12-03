@@ -1,22 +1,8 @@
 {
-  "model_name": "TrueLens Image Detector v1 (Stage2BG)",
-  "algorithm": "Transfer Learning CNN (PyTorch EfficientNet-B0, 1 Logit)",
-  "dataset": "Alessandra AI vs Human + Defactify Multi-Generator (SD21, SDXL, SD3, DALL-E 3, Midjourney v6)",
-  "threshold": 0.65,
-  "features": [
-    "EXIF Transpose & RGB Conversion",
-    "Bicubic Resize 256 -> Center Crop 224x224",
-    "ImageNet-1K Normalization (Mean & Std)"
-  ],
-  "classes": [
-    "REAL (0)",
-    "FAKE / AI-Generated (1)"
-  ],
-  "kernel": "MBConv + Linear(1280 -> 1) + Sigmoid (Threshold 0.65)",
   "evaluation": {
-    "evaluated": true,
-    "accuracy": 96.40,
-    "f1_score": 96.40,
-    "roc_auc": 0.9950
+    "accuracy": "95,31%",
+    "macro_f1": "95,31%",
+    "roc_auc": "97,75%",
+    "ber": "4,69%"
   }
 }

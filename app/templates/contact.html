@@ -1,44 +1,71 @@
 {% extends "base.html" %}
+{% from "partials/macros.html" import icon %}
 
 {% block title %}Tim TrueLens AI — Kontak & Pembagian Peran{% endblock %}
 
 {% block content %}
 <h1>Tim TrueLens AI</h1>
 <p>
-  Proyek UAS Pemrograman Web Framework pada bidang Hiburan / Media Digital. Halaman ini menampilkan anggota kelompok yang membangun TrueLensAI bersama.
+  Proyek UAS Pemrograman Web Framework pada bidang Hiburan / Media Digital. Halaman ini menampilkan anggota kelompok yang membangun TrueLens AI bersama.
 </p>
 
 <section class="role-grid" aria-label="Daftar anggota kelompok">
   <article class="role-card" style="text-align: center;">
     <img src="{{ url_for('static', path='img/foto-yudis.png.jpeg') }}" alt="Foto Yudistira" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px auto; display: block; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
     <h2 style="font-size:1.1875rem; margin-bottom:0;">32240031 - Yudistira Ariwicaksono</h2>
+    <p class="contact-team-role">AI Engineer</p>
   </article>
 
   <article class="role-card" style="text-align: center;">
     <img src="{{ url_for('static', path='img/foto-winston.png.jpeg') }}" alt="Foto Winston" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px auto; display: block; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
     <h2 style="font-size:1.1875rem; margin-bottom:0;">32240004 - Winston Wesley Matthew D</h2>
+    <p class="contact-team-role">Database Engineer</p>
   </article>
 
   <article class="role-card" style="text-align: center;">
     <img src="{{ url_for('static', path='img/foto-jojo2.png.jpeg') }}" alt="Foto Jonathan" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px auto; display: block; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
     <h2 style="font-size:1.1875rem; margin-bottom:0;">32240018 - Jonathan Stoffel Maynard</h2>
+    <p class="contact-team-role">Backend Developer</p>
   </article>
 
   <article class="role-card" style="text-align: center;">
     <img src="{{ url_for('static', path='img/foto-frans.jpg.jpeg') }}" alt="Foto Fransiskus" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 15px auto; display: block; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
     <h2 style="font-size:1.1875rem; margin-bottom:0;">32240028 - Fransiskus Sutanto</h2>
+    <p class="contact-team-role">Frontend Developer</p>
   </article>
 </section>
 
-<section class="panel" aria-labelledby="project-facts-heading">
-  <h2 id="project-facts-heading" style="font-size:1.25rem;">Fakta Spesifikasi Proyek</h2>
-  <div class="spec-list">
-    <div class="spec-row"><span class="spec-term">Bidang Studi Kasus</span><span class="spec-val">Hiburan / Media Digital (Verifikasi Keaslian Citra Digital)</span></div>
-    <div class="spec-row"><span class="spec-term">Web Framework &amp; UI</span><span class="spec-val">FastAPI + Jinja2 + Bootstrap 5.3 + HTML5/CSS3 + JavaScript</span></div>
-    <div class="spec-row"><span class="spec-term">Arsitektur Model AI</span><span class="spec-val">PyTorch EfficientNet-B0 (truelens-image-detector v1.0.0 · Stage2BG)</span></div>
-    <div class="spec-row"><span class="spec-term">Dataset Pelatihan</span><span class="spec-val">Alessandra AI vs. Human + Defactify Multi-Generator (5 Generator AI)</span></div>
-    <div class="spec-row"><span class="spec-term">Basis Data Relasional</span><span class="spec-val">PostgreSQL dengan SQLModel ORM (Tabel users &amp; scan_history)</span></div>
-    <div class="spec-row"><span class="spec-term">Batas Unggah &amp; Output</span><span class="spec-val">JPG/JPEG/PNG/WebP maks 10 MB &middot; Skor Sigmoid p (Ambang 0,65)</span></div>
-  </div>
+<section class="panel project-facts" aria-labelledby="project-facts-heading">
+  <h2 id="project-facts-heading">Fakta Spesifikasi Proyek</h2>
+  {% set groups = [
+    ('monitor', 'Aplikasi', [
+      ('Bidang Studi Kasus', 'Hiburan / Media Digital'),
+      ('Web Framework', 'FastAPI, Jinja2'),
+      ('Frontend', 'Bootstrap 5.3, HTML, CSS, JavaScript'),
+    ]),
+    ('viewfinder', 'Deteksi Gambar', [
+      ('Model AI', 'TrueLens-GenMix v3'),
+      ('Arsitektur', 'EfficientNet-B0'),
+      ('Runtime', 'PyTorch CPU FP32'),
+      ('Format Gambar', 'JPG, JPEG, PNG, WebP'),
+      ('Batas Unggah', '10 MiB'),
+      ('Output', 'REAL / FAKE dan Skor Indikasi AI'),
+    ]),
+    ('database', 'Penyimpanan Data', [
+      ('Database', 'PostgreSQL'),
+      ('ORM', 'SQLModel'),
+      ('Data Tersimpan', 'Akun dan riwayat pemindaian'),
+    ]),
+  ] %}
+  {% for symbol, title, specs in groups %}
+  <section class="project-facts-group">
+    <h3>{{ icon(symbol) }} {{ title }}</h3>
+    <dl>
+      {% for label, value in specs %}
+      <div class="project-facts-row"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endfor %}
 </section>
 {% endblock %}

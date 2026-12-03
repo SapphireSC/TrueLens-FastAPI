@@ -67,7 +67,7 @@ status_badge %} {% block title %}Riwayat Pemindaian — TrueLens AI{% endblock %
       <tr>
         <th scope="col">Berkas</th>
         <th scope="col">Status</th>
-        <th scope="col">Keyakinan</th>
+        <th scope="col">Skor Indikasi AI</th>
         <th scope="col">Tanggal</th>
         <th scope="col">Tindakan</th>
       </tr>
@@ -109,18 +109,19 @@ status_badge %} {% block title %}Riwayat Pemindaian — TrueLens AI{% endblock %
         <td data-label="Status">
           <div>{{ status_badge(item.predicted_label) }}</div>
         </td>
-        <td data-label="Keyakinan">
+        <td data-label="Skor Indikasi AI">
           <div
             class="mono"
             style="font-weight: 700; color: var(--color-text-strong)"
           >
-            {{ item.confidence_display }}%
+            {{ item.ai_score_display }}%
           </div>
         </td>
         <td data-label="Tanggal">
           <span class="mono">{{ item.created_display }}</span>
         </td>
         <td data-label="Tindakan">
+          {% if item.can_delete %}
           <a
             href="{{ url_for('confirm_delete', record_id=item.id) }}"
             class="btn btn-secondary"
@@ -129,6 +130,9 @@ status_badge %} {% block title %}Riwayat Pemindaian — TrueLens AI{% endblock %
           >
             {{ icon('trash', 16) }} Hapus
           </a>
+          {% else %}
+          <span class="text-muted small">Entri lama · hanya baca</span>
+          {% endif %}
         </td>
       </tr>
       {% endfor %}

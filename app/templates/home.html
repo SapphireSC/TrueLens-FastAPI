@@ -2,17 +2,16 @@
 {% from "partials/macros.html" import icon %}
 {% from "partials/auth_forms.html" import login_form, register_form, auth_close_button with context %}
 
-{% block title %}TrueLens AI — Detektor Gambar AI Gratis & Akurat{% endblock %}
+{% block title %}TrueLens AI — Detektor Gambar AI{% endblock %}
 
 {% block content %}
 <section class="wh-hero-section text-center reveal-on-scroll">
   <h1 class="wh-hero-title">
     Detektor Gambar AI 
-    <span style="background: linear-gradient(90deg, #8b5cf6 0%, #ef4444 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Cepat &amp; Akurat</span>
+    <span style="background: linear-gradient(90deg, #8b5cf6 0%, #ef4444 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Untuk Media Digital</span>
   </h1>
   <p class="wh-hero-subtitle mx-auto">
-    Unggah gambar apa pun untuk memeriksa secara instan apakah foto tersebut asli atau buatan AI.
-    Mendeteksi gambar dari generator AI dengan mudah.
+    Unggah gambar untuk melihat indikasi visual gambar buatan AI dan menyimpan hasil pemindaian.
   </p>
 
   <div class="wh-detector-workspace mt-4 d-flex justify-content-center">
@@ -26,7 +25,7 @@
         <a href="{{ url_for('scan') }}" class="btn wh-btn-choose-file" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 6px 16px rgba(139, 92, 246, 0.28);">
           Pilih Berkas Gambar
         </a>
-        <p class="wh-drop-meta">JPG, JPEG, PNG, atau WebP (maksimal 10 MB, pemeriksaan instan)</p>
+        <p class="wh-drop-meta">JPG, JPEG, PNG, atau WebP (maksimal 10 MiB, pemeriksaan instan)</p>
       </div>
     </div>
   </div>
@@ -35,7 +34,7 @@
 <section class="wh-section reveal-on-scroll" aria-labelledby="pipeline-heading">
   <div class="text-center mb-5">
     <h2 id="pipeline-heading" class="wh-section-title">Alur Pemrosesan &amp; Deteksi</h2>
-    <p class="text-muted mx-auto">Tiga langkah praktis untuk memeriksa keaslian gambar digital Anda.</p>
+    <p class="text-muted mx-auto">Tiga langkah untuk memindai gambar dan menyimpan hasilnya.</p>
   </div>
   <div class="row g-4">
     <div class="col-md-4">
@@ -45,7 +44,7 @@
           <h3 class="m-0 fs-5 fw-bold">Unggah Gambar</h3>
         </div>
         <p class="text-muted mb-0">
-          Seret dan lepas atau pilih foto berformat JPG, JPEG, PNG, maupun WebP hingga ukuran 10 MB. Sistem otomatis memvalidasi berkas Anda agar siap dianalisis.
+          Seret dan lepas atau pilih foto berformat JPG, JPEG, PNG, maupun WebP hingga ukuran 10 MiB. Sistem otomatis memvalidasi berkas Anda agar siap dianalisis.
         </p>
       </div>
     </div>
@@ -56,7 +55,7 @@
           <h3 class="m-0 fs-5 fw-bold">Analisis AI</h3>
         </div>
         <p class="text-muted mb-0">
-          Mesin Deep Learning kami memindai pola visual, tekstur warna, serta jejak halus yang ditinggalkan oleh generator gambar AI secara instan.
+          Model menilai pola visual pada gambar dan menghasilkan skor indikasi AI.
         </p>
       </div>
     </div>
@@ -67,7 +66,7 @@
           <h3 class="m-0 fs-5 fw-bold">Tinjau &amp; Simpan Skor</h3>
         </div>
         <p class="text-muted mb-0">
-          Dapatkan skor keyakinan 0–100 yang jelas beserta label keasliannya, lalu simpan hasilnya ke dalam riwayat akun Anda kapan saja.
+          Lihat skor indikasi AI pada skala 0–100 dan keputusan model, lalu simpan hasil ke riwayat.
         </p>
       </div>
     </div>
@@ -84,10 +83,10 @@
       <div class="wh-step-card h-100" style="border: 1px solid #ddd6fe; box-shadow: 0 10px 26px -10px rgba(139, 92, 246, 0.1);">
         <div class="d-flex align-items-center gap-3 mb-3">
           <span class="wh-step-circle" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">{{ icon('badge-check', 20) }}</span>
-          <h3 class="m-0 fs-5 fw-bold">Status Keaslian Jelas</h3>
+          <h3 class="m-0 fs-5 fw-bold">Keputusan Model</h3>
         </div>
         <p class="text-muted mb-0">
-          Setiap pemindaian memberikan keputusan tegas apakah gambar tergolong <strong>Real</strong> (foto asli kamera) atau <strong>AI-Generated</strong> (buatan AI).
+          Model mengelompokkan gambar sebagai <strong>REAL</strong> atau <strong>FAKE</strong> sesuai threshold skor.
         </p>
       </div>
     </div>
@@ -95,10 +94,10 @@
       <div class="wh-step-card h-100" style="border: 1px solid #ddd6fe; box-shadow: 0 10px 26px -10px rgba(139, 92, 246, 0.1);">
         <div class="d-flex align-items-center gap-3 mb-3">
           <span class="wh-step-circle" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">%</span>
-          <h3 class="m-0 fs-5 fw-bold">Persentase Keyakinan</h3>
+          <h3 class="m-0 fs-5 fw-bold">Skor Indikasi AI</h3>
         </div>
         <p class="text-muted mb-0">
-          Dilengkapi skor tingkat keyakinan 0–100 dan bar indikator visual sehingga Anda mengetahui seberapa kuat indikasi pada gambar tersebut.
+          Indikator menampilkan posisi skor terhadap threshold. Skor yang lebih tinggi menunjukkan indikasi AI yang lebih kuat menurut model.
         </p>
       </div>
     </div>
@@ -120,10 +119,10 @@
   <div class="text-center mb-5">
     <div class="wh-gradient-brand-heading" style="background: linear-gradient(90deg, #8b5cf6 0%, #a855f7 50%, #c084fc 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">TrueLens AI</div>
     <h2 id="reliable-heading" class="wh-reliable-subtitle">
-      Menghadirkan Verifikasi Citra yang Andal
+      Menilai Indikasi Visual Gambar Buatan AI
     </h2>
     <p class="wh-reliable-desc mx-auto">
-      TrueLens AI memastikan pemeriksaan gambar berlangsung cepat dan akurat, memberikan rasa yakin pada setiap hasil analisis. Dirancang untuk mahasiswa, kreator konten, jurnalis, dan siapa saja yang ingin memastikan keaslian visual tanpa ragu.
+      TrueLens AI membantu mahasiswa, kreator konten, dan jurnalis menilai indikasi gambar buatan AI sebagai salah satu langkah penelaahan visual.
     </p>
   </div>
   <div class="row g-4">
@@ -131,10 +130,10 @@
       <article class="wh-watermark-card h-100" style="border: 1px solid #ddd6fe; background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%); box-shadow: 0 10px 28px -12px rgba(139, 92, 246, 0.1);">
         <div class="wh-wm-header d-flex align-items-center gap-3 mb-3">
           <span class="wh-wm-number" style="position: relative !important; line-height: 1; background: linear-gradient(180deg, rgba(139, 92, 246, 0.22) 0%, rgba(167, 139, 250, 0.06) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;" aria-hidden="true">1</span>
-          <h3 class="m-0">Pemindaian Instan &amp; Presisi Tinggi</h3>
+          <h3 class="m-0">Pemindaian Gambar</h3>
         </div>
         <p class="m-0">
-          TrueLens AI mengidentifikasi ciri visual buatan mesin dalam hitungan detik. Dengan memeriksa struktur piksel dan pola pencahayaan secara otomatis, Anda dapat menghemat banyak waktu dibandingkan menebak-nebak secara manual dengan mata telanjang.
+          TrueLens AI menganalisis pola visual pada gambar dan menampilkan hasil setelah pemindaian.
         </p>
       </article>
     </div>
@@ -142,10 +141,10 @@
       <article class="wh-watermark-card h-100" style="border: 1px solid #ddd6fe; background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%); box-shadow: 0 10px 28px -12px rgba(139, 92, 246, 0.1);">
         <div class="wh-wm-header d-flex align-items-center gap-3 mb-3">
           <span class="wh-wm-number" style="position: relative !important; line-height: 1; background: linear-gradient(180deg, rgba(139, 92, 246, 0.22) 0%, rgba(167, 139, 250, 0.06) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;" aria-hidden="true">2</span>
-          <h3 class="m-0">Hilangkan Keraguan Saat Menilai Foto</h3>
+          <h3 class="m-0">Tinjau Skor dan Threshold</h3>
         </div>
         <p class="m-0">
-          Gambar yang beredar di internet tidak lagi membuat Anda bingung. Sistem menyajikan skor persentase keyakinan dan indikator skala yang transparan, membantu Anda mengambil keputusan tepat sebelum menggunakan atau membagikan ulang sebuah gambar.
+          Lihat skor indikasi AI bersama threshold keputusan sebelum menggunakan atau membagikan gambar.
         </p>
       </article>
     </div>
@@ -156,7 +155,7 @@
           <h3 class="m-0">Jaga Kredibilitas Konten &amp; Karya</h3>
         </div>
         <p class="m-0">
-          Baik saat menyusun artikel media, tugas akademik, maupun materi publikasi kreatif, TrueLens AI membantu memastikan setiap aset visual yang Anda pakai telah terverifikasi. Langkah ini menekan risiko penyebaran ilustrasi palsu secara tidak sengaja.
+          Pertimbangkan sumber gambar dan konteks publikasinya bersama hasil pemindaian, terutama untuk artikel, tugas akademik, atau publikasi.
         </p>
       </article>
     </div>
@@ -196,19 +195,19 @@
     </div>
     <div class="col-6 col-lg-3">
       <div class="tl-stat-card h-100">
-        <div class="tl-stat-val">96,40%</div>
-        <div class="tl-stat-sub">Akurasi Uji (DEV2000)</div>
+        <div class="tl-stat-val">{{ metrics.accuracy }}</div>
+        <div class="tl-stat-sub">Akurasi pada DEV</div>
       </div>
     </div>
     <div class="col-6 col-lg-3">
       <div class="tl-stat-card h-100">
-        <div class="tl-stat-val">5 Generator</div>
-        <div class="tl-stat-sub">SD21, SDXL, SD3, DALL-E 3, MJ v6</div>
+        <div class="tl-stat-val">{{ metadata.model_name }}</div>
+        <div class="tl-stat-sub">Model deteksi aktif</div>
       </div>
     </div>
     <div class="col-6 col-lg-3">
       <div class="tl-stat-card h-100">
-        <div class="tl-stat-val">Ambang 0,65</div>
+        <div class="tl-stat-val">Threshold ≈ {{ metadata.threshold_display }}</div>
         <div class="tl-stat-sub">Input 224&times;224 px (JPG/PNG/WebP)</div>
       </div>
     </div>
@@ -244,7 +243,7 @@
             </span>
             <h3 class="fs-5 fw-bold mb-2">Verifikasi Visual Cepat</h3>
             <p class="text-muted mb-0">
-              Menyediakan layanan web instan untuk membedakan foto kamera asli dari gambar buatan generator AI secara objektif dan terukur.
+              Menyediakan indikasi visual gambar buatan AI melalui skor dan keputusan model.
             </p>
           </div>
         </div>
@@ -255,7 +254,7 @@
             </span>
             <h3 class="fs-5 fw-bold mb-2">Cegah Disinformasi</h3>
             <p class="text-muted mb-0">
-              Membantu kreator, jurnalis, dan masyarakat umum memastikan keaslian aset gambar sebelum disebarkan di media digital.
+              Membantu kreator, jurnalis, dan masyarakat umum menelaah gambar bersama informasi sumbernya.
             </p>
           </div>
         </div>
@@ -276,30 +275,57 @@
     <div class="tab-pane fade" id="tab-dataset" role="tabpanel" aria-labelledby="tab-dataset-btn" tabindex="0">
       <div class="row g-4">
         <div class="col-md-6">
-          <div class="tl-info-card h-100">
-            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">1</span>
-            <h3 class="fs-5 fw-bold mb-2">AI vs. Human-Generated</h3>
-            <p class="text-muted mb-3">
-              Dataset resolusi nyata berisi potret manusia, pemandangan, dan objek umum melawan gambar sintetis AI. Pada subset uji bersih <strong>DEV2000</strong> (2.000 citra seimbang), model mencatat akurasi <strong>96,40%</strong> dengan tingkat salah lolos AI hanya <strong>1,80%</strong>.
-            </p>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-              <span class="tl-pill-tag">2 Kelas: REAL &amp; FAKE</span>
-              <span class="tl-pill-tag">946 Real Benar · 982 AI Benar</span>
+          <article class="tl-info-card tl-research-card h-100">
+            <header class="tl-research-heading">
+              <span class="wh-step-circle" aria-hidden="true">1</span>
+              <h3>Sumber &amp; Komposisi Data</h3>
+            </header>
+            <div class="tl-research-group">
+              <h4>Dataset Dasar &amp; Multi-Generator</h4>
+              <dl class="tl-research-specs">
+                <div><dt>Alessandra</dt><dd>20.000 gambar</dd></div>
+                <div><dt>Defactify</dt><dd>3.600 entri training</dd></div>
+                <div><dt>Generator</dt><dd>SD 2.1, SDXL, SD3, DALL-E 3, Midjourney v6</dd></div>
+              </dl>
             </div>
-          </div>
+            <div class="tl-research-group">
+              <h4>Dataset Fine-Tuning</h4>
+              <dl class="tl-research-specs">
+                <div><dt>RAISE</dt><dd>96 gambar REAL</dd></div>
+                <div><dt>Extended Synthbuster</dt><dd>96 gambar FAKE</dd></div>
+                <div><dt>COCO_AI</dt><dd>24 gambar replay</dd></div>
+                <div><dt>Komposisi</dt><dd>108 pasangan · 216 gambar unik<br />108 REAL · 108 FAKE</dd></div>
+                <div><dt>Generator</dt><dd>SD 3.5 dan FLUX</dd></div>
+              </dl>
+            </div>
+          </article>
         </div>
         <div class="col-md-6">
-          <div class="tl-info-card h-100">
-            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">2</span>
-            <h3 class="fs-5 fw-bold mb-2">Defactify Multi-Generator &amp; Degradasi</h3>
-            <p class="text-muted mb-3">
-              Melatih ketahanan model terhadap <strong>5 generator modern</strong> (SD21, SDXL, SD3, DALL-E 3, Midjourney v6) beserta augmentasi kompresi <strong>JPEG-50</strong> dan resolusi rendah <strong>short128</strong> (2.700 sampel asli + 900 sampel <em>resize</em> per kelas).
-            </p>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-              <span class="tl-pill-tag">Macro-F1 83,06% (DEV900)</span>
-              <span class="tl-pill-tag">ROC-AUC 0,9141</span>
+          <article class="tl-info-card tl-research-card h-100">
+            <header class="tl-research-heading">
+              <span class="wh-step-circle" aria-hidden="true">2</span>
+              <h3>Detail Evaluasi DEV</h3>
+            </header>
+            <div class="tl-research-group">
+              <h4>Komposisi</h4>
+              <dl class="tl-research-specs">
+                <div><dt>Jumlah</dt><dd>64 gambar</dd></div>
+                <div><dt>Kelas</dt><dd>32 REAL · 32 FAKE</dd></div>
+                <div><dt>REAL benar</dt><dd>30/32</dd></div>
+                <div><dt>FAKE benar</dt><dd>31/32</dd></div>
+              </dl>
             </div>
-          </div>
+            <div class="tl-research-group">
+              <h4>Metrik</h4>
+              <dl class="tl-research-specs">
+                <div><dt>Cakupan</dt><dd>DEV penuh pada threshold final</dd></div>
+                <div><dt>Akurasi</dt><dd>{{ metrics.accuracy }}</dd></div>
+                <div><dt>Macro-F1</dt><dd>{{ metrics.macro_f1 }}</dd></div>
+                <div><dt>ROC-AUC</dt><dd>{{ metrics.roc_auc }}</dd></div>
+                <div><dt>BER</dt><dd>{{ metrics.ber }}</dd></div>
+              </dl>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -307,56 +333,62 @@
     <div class="tab-pane fade" id="tab-model" role="tabpanel" aria-labelledby="tab-model-btn" tabindex="0">
       <div class="row g-4">
         <div class="col-md-6">
-          <div class="tl-info-card h-100">
-            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">1</span>
-            <h3 class="fs-5 fw-bold mb-2">Arsitektur &amp; Pelatihan (Stage2BG)</h3>
-            <p class="text-muted mb-2">
-              Menggunakan paket <strong>truelens-image-detector v1.0.0</strong> berbasis <strong>PyTorch EfficientNet-B0</strong> dengan lapisan klasifikasi tunggal (1.280 fitur ke 1 logit Sigmoid) dan bobot lokal 16,3 MB berverifikasi SHA-256 otomatis.
-            </p>
-            <p class="text-muted mb-3">
-              Dilatih lanjutan dari checkpoint <strong>AV900</strong> (225 pembaruan) memakai optimizer <strong>AdamW</strong> (weight decay 0,01), loss <strong>Binary Cross-Entropy</strong>, presisi <strong>BF16</strong>, serta <em>BatchNorm frozen</em>, dan lulus <strong>12/12 smoke test</strong>.
-            </p>
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-              <span class="tl-pill-tag">360 Tensor</span>
-              <span class="tl-pill-tag">CPU FP32</span>
-              <span class="tl-pill-tag">1 Instance/Server</span>
+          <article class="tl-info-card tl-research-card h-100">
+            <header class="tl-research-heading">
+              <span class="wh-step-circle" aria-hidden="true">1</span>
+              <h3>Arsitektur &amp; Pelatihan</h3>
+            </header>
+            <div class="tl-research-group">
+              <h4>Arsitektur Model</h4>
+              <dl class="tl-research-specs">
+                <div><dt>Model</dt><dd>{{ metadata.model_name }}</dd></div>
+                <div><dt>Framework</dt><dd>PyTorch</dd></div>
+                <div><dt>Backbone</dt><dd>EfficientNet-B0</dd></div>
+                <div><dt>Classifier</dt><dd>1.280 fitur → 1 logit</dd></div>
+                <div><dt>Parameter</dt><dd>4.008.829</dd></div>
+                <div><dt>Entri State</dt><dd>360</dd></div>
+                <div><dt>Ukuran Bobot</dt><dd>16,32 MB</dd></div>
+                <div><dt>Inferensi</dt><dd>CPU FP32</dd></div>
+              </dl>
             </div>
-          </div>
+            <div class="tl-research-group">
+              <h4>Training</h4>
+              <dl class="tl-research-specs">
+                <div><dt>Strategi</dt><dd>Multi-stage training dan fine-tuning</dd></div>
+                <div><dt>Optimizer</dt><dd>AdamW</dd></div>
+                <div><dt>Weight Decay</dt><dd>0,01</dd></div>
+                <div><dt>Loss Function</dt><dd>Binary classification dan pairwise ranking pada fine-tuning final</dd></div>
+                <div><dt>Augmentasi</dt><dd>Resize</dd></div>
+                <div><dt>Sampling</dt><dd>Multi-generator</dd></div>
+                <div><dt>Presisi</dt><dd>CUDA BF16</dd></div>
+              </dl>
+            </div>
+          </article>
         </div>
         <div class="col-md-6">
-          <div class="tl-info-card h-100">
-            <span class="wh-step-circle d-flex mx-auto mb-3" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.32);">2</span>
-            <h3 class="fs-5 fw-bold mb-2">Prapemrosesan &amp; Aturan Keputusan</h3>
-            <p class="text-muted mb-3">
-              Gambar JPEG, PNG, atau WebP (&le; 10 MB) diperiksa <em>magic bytes</em>-nya, diperbaiki rotasi EXIF-nya, diubah ke RGB, di-<em>resize</em> sisi pendek <strong>256 px (Bicubic)</strong>, dipotong tengah <strong>224&times;224 px</strong>, lalu dinormalisasi standar ImageNet-1K.
-            </p>
-            <div class="row g-2">
-              <div class="col-6">
-                <div class="tl-tier-chip">
-                  <div class="fw-bold text-success small">Citra Asli</div>
-                  <div class="text-muted small">Skor p &lt; 0,35</div>
-                </div>
-              </div>
-              <div class="col-6">
-                <div class="tl-tier-chip">
-                  <div class="fw-bold text-primary small">Cenderung Asli</div>
-                  <div class="text-muted small">0,35 &le; p &lt; 0,65</div>
-                </div>
-              </div>
-              <div class="col-6">
-                <div class="tl-tier-chip">
-                  <div class="fw-bold text-warning small">Cenderung AI</div>
-                  <div class="text-muted small">0,65 &le; p &lt; 0,80</div>
-                </div>
-              </div>
-              <div class="col-6">
-                <div class="tl-tier-chip">
-                  <div class="fw-bold text-danger small">Sintetis AI</div>
-                  <div class="text-muted small">Skor p &ge; 0,80</div>
-                </div>
-              </div>
+          <article class="tl-info-card tl-research-card h-100">
+            <header class="tl-research-heading">
+              <span class="wh-step-circle" aria-hidden="true">2</span>
+              <h3>Prapemrosesan &amp; Aturan Keputusan</h3>
+            </header>
+            <div class="tl-research-group">
+              <h4>Prapemrosesan</h4>
+              <ol class="tl-research-steps">
+                <li>Sesuaikan orientasi dengan EXIF dan konversi ke RGB.</li>
+                <li>Resize bicubic pada sisi pendek ke 256 px.</li>
+                <li>Potong bagian tengah menjadi 224 × 224 px.</li>
+                <li>Skalakan piksel ke [0,1] dan normalisasi dengan standar ImageNet.</li>
+              </ol>
             </div>
-          </div>
+            <div class="tl-research-group">
+              <h4>Aturan keputusan</h4>
+              <dl class="tl-research-specs">
+                <div><dt>Threshold</dt><dd><span class="mono">{{ metadata.threshold }}</span></dd></div>
+                <div><dt>FAKE</dt><dd>Skor sigmoid mencapai atau melewati threshold.</dd></div>
+                <div><dt>REAL</dt><dd>Skor sigmoid berada di bawah threshold.</dd></div>
+              </dl>
+            </div>
+          </article>
         </div>
       </div>
     </div>

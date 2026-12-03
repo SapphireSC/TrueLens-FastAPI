@@ -1,6 +1,7 @@
 import os
+import secrets
 from pathlib import Path
-from sqlmodel import Session, SQLModel, create_engine
+from sqlmodel import Session, create_engine
 
 APP_NAME = "TrueLens AI"
 APP_DESCRIPTION = "Sistem Klasifikasi Gambar Asli vs Buatan AI dengan Database PostgreSQL"
@@ -10,14 +11,12 @@ BASE_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = BASE_DIR / "static" / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-# Konfigurasi Database PostgreSQL sesuai yang diajarkan di kelas
-# (Ubah password 'postgres' di bawah ini jika password PostgreSQL lokal Anda berbeda, atau set melalui environment variable)
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql://postgres:SuperNova00@localhost:5432/truelens_db"
-)
+DATABASE_URL = os.environ.get("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError("Set DATABASE_URL sebelum menjalankan TrueLens AI.")
 
-engine = create_engine(DATABASE_URL, echo=True)
+SESSION_SECRET = os.environ.get("TRUELENS_SESSION_SECRET") or secrets.token_urlsafe(32)
+engine = create_engine(DATABASE_URL)
 
 
 def get_session():

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import icon, status_badge, confidence_meter, probability_scale %}
+{% from "partials/macros.html" import icon %}
 
 {% block title %}Hasil Pemindaian — TrueLens AI{% endblock %}
 
@@ -37,38 +37,36 @@
       <span>TrueLens<span style="color:#8b5cf6;">AI</span></span>
     </div>
 
+    {% set is_fake = analysis.predicted_label == 'AI-Generated' %}
     <div class="wh-big-score-wrap">
-      <div
-        class="wh-big-score-num {{ 'is-ai' if analysis.predicted_label == 'AI-Generated' else 'is-real' }}"
-        data-target-score="{{ analysis.confidence_score }}"
-      >
-        {{ analysis.confidence_display }}%
+      <div class="wh-big-score-num {{ 'is-ai' if is_fake else 'is-real' }}">
+        {{ analysis.ai_score_display }}%
       </div>
-      <div class="wh-big-score-denom">Tingkat Keyakinan</div>
+      <div class="wh-big-score-denom" id="score-heading">Skor Indikasi AI</div>
     </div>
 
     <div class="my-3">
-      <span class="wh-verdict-pill {{ 'pill-ai' if analysis.predicted_label == 'AI-Generated' else 'pill-real' }}" id="verdict-heading">
-        {{ analysis.risk_tier }}
+      <span class="wh-verdict-pill {{ 'pill-ai' if is_fake else 'pill-real' }}" id="verdict-heading">
+        {{ 'FAKE / AI-Generated' if is_fake else 'REAL / Asli' }}
       </span>
     </div>
 
-    <div class="wh-Authenticity-bar-wrap my-3 text-start">
-      <div class="d-flex justify-content-between small mb-1">
-        <span class="{{ 'fw-normal text-muted' if analysis.predicted_label == 'AI-Generated' else 'fw-bold text-dark' }}">Asli (Real)</span>
-        <span class="{{ 'fw-bold text-dark' if analysis.predicted_label == 'AI-Generated' else 'fw-normal text-muted' }}">AI-Generated</span>
+    <div class="wh-ai-scale my-3 text-start">
+      <div class="wh-auth-track" role="meter" aria-labelledby="score-heading"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ analysis.ai_score_percent }}"
+           aria-describedby="score-threshold" style="--score: {{ analysis.ai_score_percent }}%; --threshold: {{ analysis.threshold_percent }}%;">
+        <div class="wh-auth-fill {{ 'fill-ai' if is_fake else 'fill-real' }}"></div>
+        <span class="wh-score-threshold" aria-hidden="true"></span>
       </div>
-      <div class="wh-auth-track" style="background: #F5F3FF;">
-        <div
-          class="wh-auth-fill {{ 'fill-ai ms-auto' if analysis.predicted_label == 'AI-Generated' else 'fill-real' }}"
-          data-width="{{ analysis.confidence_score }}"
-        ></div>
-      </div>
+      <div class="wh-ai-scale-labels small"><span>0%</span><span>100%</span></div>
+      <div class="small text-center" id="score-threshold">Threshold ≈ {{ analysis.threshold_display }}%</div>
     </div>
 
     <p class="wh-report-desc">
-      {{ analysis.tier_desc }}
+      {{ 'Skor mencapai atau melewati threshold deteksi AI.' if is_fake else 'Skor berada di bawah threshold deteksi AI.' }}
+      Hasil ini merupakan indikasi, bukan kepastian mutlak.
     </p>
+    <p class="wh-analyzed-by">{{ analysis.model_name }}</p>
 
     <form action="{{ url_for('history_save') }}" method="post" class="mt-4 pt-3 border-top text-start">
       <input type="hidden" name="filename" value="{{ filename }}" />

@@ -1,3 +1,5 @@
--r requirements.txt
-scikit-learn>=1.4.0
-tensorflow>=2.16.1
+# Install with the PyTorch CPU wheel index as shown in README.md.
+torch==2.11.0
+torchvision==0.26.0
+Pillow==12.3.0
+numpy==2.5.4

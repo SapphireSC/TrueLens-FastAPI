@@ -847,3 +847,236 @@
   transform: translateY(-2px);
   border-color: #8b5cf6;
 }
+
+/* Panel spesifikasi Kontak */
+.contact-team-role {
+  margin: var(--space-2) 0 0;
+  color: var(--color-primary-hover);
+  font-weight: 600;
+}
+
+.project-facts {
+  padding: var(--space-6);
+  line-height: 1.6;
+}
+
+.project-facts h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-6);
+}
+
+.project-facts-group + .project-facts-group {
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+}
+
+.project-facts-group h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-3);
+}
+
+.project-facts-group h3 svg {
+  flex: none;
+  color: var(--color-primary-hover);
+}
+
+.project-facts-group dl,
+.project-facts-group dd {
+  margin: 0;
+}
+
+.project-facts-row {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: var(--space-3);
+  font-size: 1rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.project-facts-row + .project-facts-row {
+  margin-top: var(--space-3);
+}
+
+.project-facts-row dt { font-weight: 500; }
+.project-facts-row dd { font-weight: 400; color: var(--color-text-muted); }
+
+@media (max-width: 575px) {
+  .project-facts-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}
+
+/* Skala skor deteksi pada Hasil Analisis */
+.wh-score-report-card .wh-big-score-denom,
+.wh-score-report-card .wh-analyzed-by {
+  color: var(--color-text-muted);
+}
+
+.wh-ai-scale .wh-auth-track {
+  position: relative;
+  background: var(--color-bg);
+}
+
+.wh-ai-scale .wh-auth-fill {
+  width: var(--score);
+}
+
+.wh-score-threshold {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--threshold);
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--color-text-strong);
+}
+
+.wh-ai-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+}
+
+
+/* Konfirmasi penghapusan riwayat */
+.delete-confirmation {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.delete-confirmation h1 {
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.delete-confirmation .delete-confirmation-warning {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.delete-confirmation .spec-list {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: var(--space-6);
+}
+
+.delete-confirmation .spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+
+.delete-confirmation .spec-val {
+  margin: 0;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.delete-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.delete-confirmation-actions .btn {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .delete-confirmation .spec-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-4);
+  }
+}
+
+/* Kartu Dataset Pelatihan dan Detail Teknis Model AI */
+.tl-research-card {
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.tl-research-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tl-research-heading .wh-step-circle {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+}
+
+.tl-research-heading h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.tl-research-group,
+.tl-research-card > p {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.tl-research-group h4 {
+  margin: 0 0 var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.tl-research-specs {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.tl-research-specs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: var(--space-2);
+}
+
+.tl-research-specs dt {
+  font-weight: 600;
+}
+
+.tl-research-specs dd,
+.tl-research-steps,
+.tl-research-card > p {
+  color: var(--color-text-muted);
+}
+
+.tl-research-specs dd,
+.tl-research-steps {
+  margin: 0;
+}
+
+.tl-research-steps {
+  padding-inline-start: 1.25rem;
+}
+
+.tl-research-steps li + li {
+  margin-top: var(--space-2);
+}
+
+/* Pertahankan label spesifikasi baru dalam dua kolom pada layar sempit. */
+@media (max-width: 575px) {
+  #tab-dataset .tl-research-specs > div,
+  #tab-model .row > :first-child .tl-research-specs > div {
+    grid-template-columns: minmax(6.5rem, 2fr) minmax(0, 3fr);
+  }
+}

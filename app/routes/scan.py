@@ -1,4 +1,3 @@
-import uuid
 from datetime import datetime
 from pathlib import Path
 
@@ -9,6 +8,7 @@ from starlette.concurrency import run_in_threadpool
 from config import UPLOAD_DIR
 from routes.common import get_current_user, templates
 from services.common import verify_image_magic_bytes
+from services.history_service import new_upload_name, upload_reference
 from services.prediction_service import (
     ImageInputError,
     ModelError,
@@ -84,10 +84,11 @@ async def create_prediction(
             status_code=400,
         )
 
-    safe_name = f"scan_{uuid.uuid4().hex[:16]}{detected_ext}"
+    safe_name = new_upload_name(current_user["id"], detected_ext)
     saved_path = UPLOAD_DIR / safe_name
-    saved_path.write_bytes(content)
-    relative_image_path = f"static/uploads/{safe_name}"
+    with saved_path.open("xb") as target:
+        target.write(content)
+    relative_image_path = upload_reference(safe_name)
 
     try:
         analysis = await run_in_threadpool(analyze_uploaded_image, saved_path)

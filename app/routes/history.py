@@ -1,13 +1,18 @@
-from fastapi import APIRouter, Depends, Form, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from sqlmodel import Session
 
 from config import get_session
-from models.truelens_model import Prediction_history
 from routes.common import get_current_user, templates
 from schemas.truelens_schema import TrueLensData
 from services.common import format_id_number
-from services.history_service import delete_prediction, get_history, save_prediction
+from services.history_service import (
+    delete_prediction,
+    get_history,
+    get_owned_prediction,
+    owns_upload,
+    save_prediction,
+)
 
 router = APIRouter()
 
@@ -26,7 +31,8 @@ def history_save(
     notes: str = Form(""),
     session: Session = Depends(get_session),
 ):
-    if not get_current_user(request):
+    current_user = get_current_user(request)
+    if not current_user:
         return RedirectResponse(url="/login?msg=login_required", status_code=303)
 
     data = TrueLensData(
@@ -40,7 +46,10 @@ def history_save(
         raw_prob=raw_prob,
         notes=notes.strip() if notes else None,
     )
-    save_prediction(session, data)
+    try:
+        save_prediction(session, data, current_user["id"])
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="Gambar pemindaian tidak tersedia untuk akun ini.") from exc
     return RedirectResponse(url="/history?msg=saved", status_code=303)
 
 
@@ -57,7 +66,7 @@ def predictions(
     if not current_user:
         return RedirectResponse(url="/login?msg=login_required", status_code=303)
 
-    raw_records = get_history(session, status=status)
+    raw_records = get_history(session, current_user["id"], status=status)
     formatted_items = []
     for item in raw_records:
         if date.strip():
@@ -72,9 +81,8 @@ def predictions(
                 "resolution": item.resolution,
                 "predicted_label": item.predicted_label,
                 "risk_tier": item.risk_tier,
-                "confidence_score": item.confidence_score,
-                "confidence_display": format_id_number(item.confidence_score, 1),
-                "raw_prob_display": format_id_number(item.raw_prob, 3),
+                "ai_score_display": format_id_number(item.raw_prob * 100, 2),
+                "can_delete": owns_upload(item.image_path, current_user["id"]),
                 "notes": item.notes or "",
                 "is_sample": item.is_sample,
                 "created_display": item.created_at.strftime("%d %b %Y · %H:%M"),
@@ -84,8 +92,13 @@ def predictions(
     flash_message = None
     if msg == "saved":
         flash_message = "Pemindaian disimpan ke riwayat."
-    elif msg == "deleted":
-        flash_message = "Entri riwayat dihapus."
+    else:
+        flash_message = {
+            "deleted": "Entri riwayat dan file gambar dihapus.",
+            "deleted_shared": "Entri riwayat dihapus. File gambar masih digunakan oleh entri lain.",
+            "deleted_missing": "Entri riwayat dihapus. File gambar sudah tidak tersedia.",
+            "deleted_file_error": "Entri riwayat dihapus, tetapi penghapusan file gambar gagal dikonfirmasi.",
+        }.get(msg)
 
     return templates.TemplateResponse(
         request,
@@ -104,11 +117,8 @@ def predictions(
 
 
 @router.get("/predictions/delete/{id}", name="prediction_delete_get")
-def prediction_delete_get(request: Request, id: int, session: Session = Depends(get_session)):
-    if not get_current_user(request):
-        return RedirectResponse(url="/login?msg=login_required", status_code=303)
-    delete_prediction(session, id)
-    return RedirectResponse(url="/history?msg=deleted", status_code=303)
+def prediction_delete_get(request: Request, id: int):
+    return RedirectResponse(url=request.url_for("confirm_delete", record_id=id), status_code=303)
 
 
 @router.get("/history/{record_id}/delete", name="confirm_delete")
@@ -116,9 +126,9 @@ def confirm_delete_page(request: Request, record_id: int, session: Session = Dep
     current_user = get_current_user(request)
     if not current_user:
         return RedirectResponse(url="/login?msg=login_required", status_code=303)
-    record = session.get(Prediction_history, record_id)
+    record = get_owned_prediction(session, record_id, current_user["id"])
     if not record:
-        return RedirectResponse(url="/history", status_code=303)
+        raise HTTPException(status_code=404, detail="Entri riwayat tidak tersedia untuk akun ini.")
     return templates.TemplateResponse(
         request,
         "confirm_delete.html",
@@ -131,8 +141,7 @@ def confirm_delete_page(request: Request, record_id: int, session: Session = Dep
                 "image_path": record.image_path,
                 "predicted_label": record.predicted_label,
                 "risk_tier": record.risk_tier,
-                "confidence_display": format_id_number(record.confidence_score, 1),
-                "raw_prob_display": format_id_number(record.raw_prob, 3),
+                "ai_score_display": format_id_number(record.raw_prob * 100, 2),
                 "is_sample": record.is_sample,
                 "created_display": record.created_at.strftime("%d %b %Y · %H:%M"),
             },
@@ -142,7 +151,10 @@ def confirm_delete_page(request: Request, record_id: int, session: Session = Dep
 
 @router.post("/history/{record_id}/delete", name="delete_history")
 def prediction_delete_post(request: Request, record_id: int, session: Session = Depends(get_session)):
-    if not get_current_user(request):
+    current_user = get_current_user(request)
+    if not current_user:
         return RedirectResponse(url="/login?msg=login_required", status_code=303)
-    delete_prediction(session, record_id)
-    return RedirectResponse(url="/history?msg=deleted", status_code=303)
+    outcome = delete_prediction(session, record_id, current_user["id"])
+    if outcome is None:
+        raise HTTPException(status_code=404, detail="Entri riwayat tidak tersedia untuk akun ini.")
+    return RedirectResponse(url=f"/history?msg={outcome}", status_code=303)

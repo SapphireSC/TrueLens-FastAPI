@@ -18,6 +18,10 @@
     <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
   {% elif name == 'user' %}
     <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+  {% elif name == 'monitor' %}
+    <rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/>
+  {% elif name == 'database' %}
+    <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
   {% elif name == 'x' %}
     <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
   {% endif %}
@@ -30,49 +34,4 @@
   {% else %}
     <span class="badge badge-ai">{{ icon('triangle-alert', 16) }} AI-Generated</span>
   {% endif %}
-{%- endmacro %}
-
-{% macro confidence_meter(confidence_num, confidence_display) -%}
-  <div class="meter-block">
-    <div class="meter-header">
-      <span class="form-label" style="margin-bottom:0;">Keyakinan model</span>
-      <span class="mono" style="font-weight:700; color:var(--color-text-strong);">{{ confidence_display }}%</span>
-    </div>
-    <div class="meter-track" role="progressbar" aria-label="Keyakinan model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ confidence_num }}">
-      <div class="meter-fill" style="width: {{ confidence_num }}%;"></div>
-    </div>
-  </div>
-{%- endmacro %}
-
-{% macro probability_scale(marker_percent, active_code, raw_display) -%}
-  <div class="prob-scale" role="img" aria-label="Probabilitas AI p = {{ raw_display }} pada rentang {{ active_code }}">
-    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
-      <span class="form-label" style="margin-bottom:0;">Probabilitas AI (p)</span>
-      <span class="mono" style="font-weight:700;">p = {{ raw_display }}</span>
-    </div>
-    <p class="text-muted" style="margin-bottom:8px;">Nilai sigmoid 0–1. Nilai mendekati 1 berarti model condong ke AI-Generated.</p>
-    <div class="prob-bar-wrapper">
-      <div class="prob-segments">
-        <div class="seg-authentic" title="< 0,30 Citra asli"></div>
-        <div class="seg-likely-real" title="0,30–0,50 Cenderung asli"></div>
-        <div class="seg-likely-ai" title="0,50–0,75 Cenderung AI"></div>
-        <div class="seg-synthetic" title=">= 0,75 Sintetis AI"></div>
-      </div>
-      <div class="prob-marker" style="left: {{ marker_percent }}%;" title="Posisi p = {{ raw_display }}"></div>
-    </div>
-    <div class="prob-legend">
-      <div class="prob-legend-item {% if active_code == 'authentic' %}is-active{% endif %}">
-        <span>Citra asli</span><span class="mono">&lt; 0,30</span>
-      </div>
-      <div class="prob-legend-item {% if active_code == 'likely_real' %}is-active{% endif %}">
-        <span>Cenderung asli</span><span class="mono">0,30–0,50</span>
-      </div>
-      <div class="prob-legend-item {% if active_code == 'likely_ai' %}is-active{% endif %}">
-        <span>Cenderung AI</span><span class="mono">0,50–0,75</span>
-      </div>
-      <div class="prob-legend-item {% if active_code == 'synthetic' %}is-active{% endif %}">
-        <span>Sintetis AI</span><span class="mono">&ge; 0,75</span>
-      </div>
-    </div>
-  </div>
 {%- endmacro %}

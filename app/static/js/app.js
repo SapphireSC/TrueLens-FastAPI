@@ -90,12 +90,19 @@ document.addEventListener("DOMContentLoaded", function () {
     return kb + " KB";
   }
 
+  function resetPreview() {
+    if (previewContainer) previewContainer.hidden = true;
+    if (emptyState) emptyState.hidden = false;
+    if (clearBtn) clearBtn.hidden = true;
+    if (previewThumb) previewThumb.removeAttribute("src");
+    if (previewName) previewName.textContent = "";
+    if (previewSize) previewSize.textContent = "";
+  }
+
   function validateAndPreviewFile(file) {
     clearError();
     if (!file) {
-      if (previewContainer) previewContainer.hidden = true;
-      if (emptyState) emptyState.hidden = false;
-      if (clearBtn) clearBtn.hidden = true;
+      resetPreview();
       return false;
     }
 
@@ -104,11 +111,13 @@ document.addEventListener("DOMContentLoaded", function () {
       return lowerName.endsWith(ext);
     });
     if (!hasValidExt) {
+      resetPreview();
       showError("Format berkas harus JPG, JPEG, PNG, atau WebP.");
       return false;
     }
 
     if (file.size > MAX_BYTES) {
+      resetPreview();
       showError("Ukuran berkas melebihi batas 10 MB.");
       return false;
     }
@@ -125,20 +134,24 @@ document.addEventListener("DOMContentLoaded", function () {
     if (previewThumb) {
       const reader = new FileReader();
       reader.onload = function (e) {
-        previewThumb.src = e.target.result;
+        if (fileInput.files[0] === file) previewThumb.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
     return true;
   }
 
-  fileInput.addEventListener("change", function () {
+  function updateFileSelection() {
     if (fileInput.files.length > 1) {
+      fileInput.value = "";
+      resetPreview();
       showError("Pilih satu berkas gambar saja.");
       return;
     }
     validateAndPreviewFile(fileInput.files[0]);
-  });
+  }
+
+  fileInput.addEventListener("change", updateFileSelection);
 
   if (dropzone) {
     ["dragenter", "dragover"].forEach(function (evt) {
@@ -148,20 +161,27 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    ["dragleave", "drop"].forEach(function (evt) {
-      dropzone.addEventListener(evt, function () {
-        dropzone.classList.remove("is-dragover");
-      });
+    dropzone.addEventListener("dragleave", function () {
+      dropzone.classList.remove("is-dragover");
+    });
+
+    dropzone.addEventListener("drop", function (event) {
+      dropzone.classList.remove("is-dragover");
+      const files = event.dataTransfer?.files;
+      if (!files?.length) return;
+
+      event.preventDefault();
+      fileInput.files = files;
+      updateFileSelection();
     });
   }
 
   if (clearBtn) {
     clearBtn.addEventListener("click", function () {
       fileInput.value = "";
-      if (previewContainer) previewContainer.hidden = true;
-      if (emptyState) emptyState.hidden = false;
-      clearBtn.hidden = true;
+      resetPreview();
       clearError();
+      fileInput.click();
     });
   }
 
